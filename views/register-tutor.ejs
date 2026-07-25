@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register as Tutor - TutorNear</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    
+    <nav>
+        <h1>TutorNear</h1>
+        <div>
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+        </div>
+    </nav>
+
+    <div class="form-container">
+        <h2>Register as a Tutor</h2>
+        <p>Join TutorNear and start earning by teaching locally</p>
+
+        <% if (error.length > 0) { %>
+            <p style="color: red; text-align: center; margin-bottom: 15px;">
+                <%= error[0] %>
+            </p>
+        <% } %>
+
+        <form action="/register-tutor" method="POST">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Create Password" required>
+            <input type="text" name="phone" placeholder="Phone Number" required>
+
+            <select name="qualification" required>
+                 <option value="">Your Qualification</option>
+                 <option value="10th Pass">10th Pass</option>
+                 <option value="12th Pass">12th Pass</option>
+                 <option value="Currently in College">Currently in College</option>
+                 <option value="Graduate">Graduate</option>
+                 <option value="Post Graduate">Post Graduate</option>
+            </select>
+
+            <select name="teachingExperience" required>
+                 <option value="">Teaching Experience</option>
+                 <option value="Fresher">Fresher (No Experience)</option>
+                 <option value="Less then 6 months">Less then 6 months</option>
+                 <option value="6 months to 1 year">6 months to 1 year</option>
+                 <option value="More then 1 year">More then 1 year</option>
+            </select>
+
+            <select name="subject" required>
+                 <option value="">Select Subject</option>
+                 <!-- General -->
+                 <option value="Math">Math</option>
+                 <option value="English">English</option>
+                 <option value="Hindi">Hindi</option>
+                 <option value="Social Science">Social Science</option>
+                 <!-- Science split -->
+                 <option value="Science (General)">Science (General)</option>
+                 <option value="Physics">Physics</option>
+                 <option value="Chemistry">Chemistry</option>
+                 <option value="Biology">Biology</option>
+                 <!-- Commerce -->
+                 <option value="Accounts">Accounts</option>
+                 <option value="Economics">Economics</option>
+                 <option value="Business Studies">Business Studies</option>
+                 <!-- Others -->
+                 <option value="Computer Science">Computer Science</option>
+                 <option value="Sanskrit">Sanskrit</option>
+            </select>
+
+            <select name="classTeach" required>
+                 <option value="">Class You Can Teach</option>
+                 <option value="1-5">Class 1 to 5</option>
+                 <option value="6-8">Class 6 to 8</option>
+                 <option value="9-10">Class 9 to 10</option>
+                 <option value="11-12">Class 11 to 12</option>
+            </select>
+
+            <input type="number" name="feePerHour" placeholder="Fee Per Hour (₹)" required>
+            <input type="text" name="area" placeholder="Your Area/Locality" required>
+            <input type="text" name="city" placeholder="Your City" required>
+
+            <textarea name="bio" placeholder="Tell students about yourself (optional)" rows="4"></textarea>
+
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="isDemoFree" checked>
+                    I offer a free demo class
+                </label>
+                <label>
+                    <input type="checkbox" name="isNegotiable">
+                    My fee is negotiable
+                </label>
+            </div>
+
+            <button type="submit">Register as Tutor</button>
+        </form>
+    </div>
+
+</body>
+</html>

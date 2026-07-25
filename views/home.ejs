@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TutorNear - Find Local Home Tutors</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <h1>TutorNear</h1>
+        <div>
+            <a href="/register-tutor">Become a Tutor</a>&nbsp;&nbsp;
+            <a href="/register-student">Find a Tutor</a>&nbsp;&nbsp;
+            <a href="/login">Login</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h2>Find Affordable Local Home Tutors Near You</h2>
+        <p>Connecting students with local tutors in small towns and cities across India</p>
+
+        <form action="/search" method="GET">
+             <input type="text" name="city" placeholder="Enter your city..." required>
+               <select name="subject" required>
+                 <option value="">Select Subject</option>
+                 <!-- General -->
+                 <option value="Math">Math</option>
+                 <option value="English">English</option>
+                 <option value="Hindi">Hindi</option>
+                 <option value="Social Science">Social Science</option>
+                 <!-- Science split -->
+                 <option value="Science (General)">Science (General)</option>
+                 <option value="Physics">Physics</option>
+                 <option value="Chemistry">Chemistry</option>
+                 <option value="Biology">Biology</option>
+                 <!-- Commerce -->
+                 <option value="Accounts">Accounts</option>
+                 <option value="Economics">Economics</option>
+                 <option value="Business Studies">Business Studies</option>
+                 <!-- Others -->
+                 <option value="Computer Science">Computer Science</option>
+                 <option value="Sanskrit">Sanskrit</option>
+               </select> 
+
+               <button type="submit">Search Tutors</button>    
+        </form>
+    </div>
+
+</body>
+</html>

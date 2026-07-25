@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register as Student - TutorNear</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <h1>TutorNear</h1>
+        <div>
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+        </div>
+    </nav>
+
+    <div class="form-container">
+        <h2>Register as a Student</h2>
+        <p>Join TutorNear and start finding your tutor locally</p>
+
+        <% if (error.length > 0) { %>
+            <p style="color: red; text-align: center; margin-bottom: 15px;">
+                <%= error[0] %>
+            </p>
+        <% } %>
+
+        <form action="/register-student" method="POST">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Create Password" required>
+            <input type="text" name="phone" placeholder="Phone Number" required>
+            
+            <select name="classGrade" required>
+                 <option value="">Class/Grade</option>
+                 <option value="1-5">Class 1 to 5</option>
+                 <option value="6-8">Class 6 to 8</option>
+                 <option value="9-10">Class 9 to 10</option>
+                 <option value="11-12">Class 11 to 12</option>
+            </select>
+
+            <select name="subject" required>
+                 <option value="">Select Subject</option>
+                 <!-- General -->
+                 <option value="Math">Math</option>
+                 <option value="English">English</option>
+                 <option value="Hindi">Hindi</option>
+                 <option value="Social Science">Social Science</option>
+                 <!-- Science split -->
+                 <option value="Science (General)">Science (General)</option>
+                 <option value="Physics">Physics</option>
+                 <option value="Chemistry">Chemistry</option>
+                 <option value="Biology">Biology</option>
+                 <!-- Commerce -->
+                 <option value="Accounts">Accounts</option>
+                 <option value="Economics">Economics</option>
+                 <option value="Business Studies">Business Studies</option>
+                 <!-- Others -->
+                 <option value="Computer Science">Computer Science</option>
+                 <option value="Sanskrit">Sanskrit</option>
+            </select>
+
+
+            <input type="text" name="area" placeholder="Your Area/Locality" required>
+            <input type="text" name="city" placeholder="Your City" required>
+            
+            <button type="submit">Register as Student</button>
+        </form>
+    </div>
+
+</body>
+</html>

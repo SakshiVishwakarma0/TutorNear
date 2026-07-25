@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor Profile - TutorNear</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <h1>TutorNear</h1>
+        <div>
+            <a href="/">Home</a>
+            <a href="/logout">login</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-header">
+        <h1><%= tutor.name %></h1>
+        <p>Subject: <%= tutor.subject %></p>
+    </div>
+
+    <div class="dashboard-content">
+      <div class="match-card">
+        <h3>Details</h3>
+        <p>City: <%= tutor.city %></p>
+        <p>Area: <%= tutor.area %></p>
+        <p>Fee: <%= tutor.feePerHour %></p>
+        <p>Qualification: <%= tutor.qualification %></p>
+        <p>Teaching Experience: <%= tutor.teachingExperience %></p>
+
+        <% if (tutor.bio) {%>
+            <p>Bio: <%= tutor.bio %></p>
+        <% } %>    
+
+        <p>Free Demo: <%= tutor.isDemoFree ? "Yes" : "No" %></p>
+        <p>Fee Negotiable <%= tutor.isnegotiable ? "Yes" : "No" %></p>
+
+        <p><strong>Phone: <%= tutor.phone %></strong></p>
+      </div>
+    </div>
+
+</body>
+</html>

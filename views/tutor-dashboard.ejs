@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor Dashboard - TutorNear</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <h1>TutorNear</h1>
+        <div>
+            <a href="/">Home</a>
+            <a href="/logout">logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-header">
+        <h1>Welcome, <%= tutor.name %></h1>
+        <p>City: <%= tutor.city %> | Teaching: <%= tutor.subject %></p>
+    </div>
+
+    <div class="dashboard-content">
+        <h2>Students Looking for your subject</h2>
+    
+    <% if (students.length === 0) {%>
+        <div class="no-match">
+           <p>No students found in your area yet. Check back soon!</p>
+        </div>  
+    <% } else { %>
+        <% students.forEach(student => { %>
+            <div class="match-card">
+                <h3><%= student.name %></h3>
+                <p>Subject: <%= student.subject %></p>
+                <p>Class: <%= student.classGrade %></p>
+                <p>Area: <%= student.area%></p>
+             </div>   
+         <% }) %>   
+     <% } %>
+    </div>
+
+</body>
+</html>

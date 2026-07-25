@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - TutorNear</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <h1>TutorNear</h1>
+        <div>
+            <a href="/">Home</a>
+            <a href="/logout">login</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-header">
+        <h1>Tutors</h1>
+        <p>City: <%= city %> | Subject: <%= subject %></p>
+    </div>
+
+    <div class="dashboard-content">
+    <h2>Tutors matching your search</h2>
+    
+    <% if (tutors.length === 0) {%>
+        <div class="no-match">
+           <p>No tutors found in your area yet. Check back soon!</p>
+        </div>
+    <% } else { %>
+        <% tutors.forEach(tutor => { %>
+            <div class="match-card">
+                <h3><%= tutor.name %></h3>
+                <p>Subject: <%= tutor.subject %></p>
+                <p>Fee: ₹<%= tutor.feePerHour %>/hr</p>
+                <p>Area: <%= tutor.area%></p>
+                <a href="/tutor/<%= tutor._id %>">View Full Profile</a>
+            </div>
+         <% }) %>   
+     <% } %>
+    </div>
+
+</body>
+</html>
