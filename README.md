@@ -27,6 +27,7 @@ TECH STACK :-
 - Frontend: HTML, CSS, vanilla JavaScript
 
 PRIJECT STRUCTURE :-
+
 tutor-platform/
 ├── models/          # Mongoose schemas (Tutor, Student)
 ├── routes/          # Express route handlers
@@ -36,6 +37,7 @@ tutor-platform/
 └── app.js           # App entry point
 
 STATUS :-
+
 Phase 1 — Complete
 Core platform loop is fully functional: register → login → dashboard matching → search → tutor profile with phone reveal.
 
@@ -56,11 +58,13 @@ cd TutorNear
 npm install
 
 Create a .env file in the root with:
+
 Code -
 SESSION_SECRET=your_secret_here
 MONGO_URL=mongodb://127.0.0.1:27017/tutor-platform
 
 Run the server:
+
 Bash - 
 nodemon app.js
 
