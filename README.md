@@ -3,6 +3,7 @@ TutorNear
 A hyperlocal home tutor finding platform built for small towns and tier-2/3 cities in India.
 
 ABOUT :-
+
 Existing platforms like UrbanPro focus on highly qualified tutors in big cities and charge heavy fees from tutors just to connect with students. TutorNear fills 
 that gap — it welcomes fresher tutors (even 10th/12th pass students looking for part-time income) and focuses on affordable, local, offline connections between 
 students and tutors in the same area.
