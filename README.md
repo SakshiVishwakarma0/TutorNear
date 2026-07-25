@@ -47,7 +47,7 @@ Planned (Phase 3):
 - Deployment (Render + MongoDB Atlas)
 - Mobile-responsive UI
   
-SETUO (Local Development) :-
+SETUP(Local Development) :-
 Bash -
 git clone https://github.com/SakshiVishwakarma0/TutorNear.git
 cd TutorNear
