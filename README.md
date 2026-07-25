@@ -38,7 +38,7 @@ tutor-platform/
 
 STATUS :-
 
-Phase 1 — Complete
+Phase 1 : Complete
 Core platform loop is fully functional: register → login → dashboard matching → search → tutor profile with phone reveal.
 
 Planned (Phase 2):
@@ -58,13 +58,11 @@ cd TutorNear
 npm install
 
 Create a .env file in the root with:
-
 Code -
 SESSION_SECRET=your_secret_here
 MONGO_URL=mongodb://127.0.0.1:27017/tutor-platform
 
 Run the server:
-
 Bash - 
 nodemon app.js
 
