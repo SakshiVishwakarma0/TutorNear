@@ -17,7 +17,7 @@
 
     <div class="dashboard-header">
         <h1>Tutors</h1>
-        <p>City: <%= city %> | Subject: <%= subject %></p>
+        <p>City: <%= city %><% if (subject) { %> | Subject: <%= subject %><% } %></p>
     </div>
 
     <div class="dashboard-content">

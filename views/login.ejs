@@ -21,10 +21,10 @@
         <p>Login to your TutorNear account</p>
   
         <% if (error.length > 0) { %>
-            <p style="color: red; text-align: center; margin-bottom: 15px;">
+            <p class="flash-error">
                 <%= error[0] %>
-                </p>
-            <% } %>
+            </p>
+        <% } %>
 
         <form action="/login" method="POST">
             <input type="email" name="email" placeholder="Email Address" required>

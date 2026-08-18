@@ -21,23 +21,62 @@
     </div>
 
     <div class="dashboard-content">
+        <% if (error.length > 0) { %>
+            <p class="flash-error"><%= error[0] %></p>
+         <% } %>
       <div class="match-card">
-        <h3>Details</h3>
-        <p>City: <%= tutor.city %></p>
-        <p>Area: <%= tutor.area %></p>
-        <p>Fee: <%= tutor.feePerHour %></p>
-        <p>Qualification: <%= tutor.qualification %></p>
-        <p>Teaching Experience: <%= tutor.teachingExperience %></p>
+           <h3>Details</h3>
+           <p><span class="detail-label">City:</span> <%= tutor.city %></p>
+           <p><span class="detail-label">Area:</span> <%= tutor.area %></p>
+           <p><span class="detail-label">Fee:</span> ₹<%= tutor.feePerHour %>/hour</p>
+           <p><span class="detail-label">Qualification:</span> <%= tutor.qualification %></p>
+           <p><span class="detail-label">Teaching Experience:</span> <%= tutor.teachingExperience %></p>
+           <% if (tutor.bio) { %>
+               <p><span class="detail-label">Bio:</span> <%= tutor.bio %></p>
+           <% } %>
+           <p><span class="detail-label">Free Demo:</span> <%= tutor.isDemoFree ? "Yes" : "No" %></p>
+           <p><span class="detail-label">Fee Negotiable:</span> <%= tutor.isNegotiable ? "Yes" : "No" %></p>
+           <p><span class="detail-label">Phone:</span> <strong><%= tutor.phone %></strong></p>
 
-        <% if (tutor.bio) {%>
-            <p>Bio: <%= tutor.bio %></p>
-        <% } %>    
-
-        <p>Free Demo: <%= tutor.isDemoFree ? "Yes" : "No" %></p>
-        <p>Fee Negotiable <%= tutor.isnegotiable ? "Yes" : "No" %></p>
-
-        <p><strong>Phone: <%= tutor.phone %></strong></p>
+           <p class="rating-summary">
+                <% if (reviews.length > 0) { %>
+               ⭐ <%= averageRating %> out of 5 (<%= totalReviews %> review<% if (totalReviews !== 1) { %>s<% } %>)
+                <% } else { %>
+                No reviews yet
+                <% } %>
+         </p>
       </div>
+  
+     <form class="review-form" action="/tutor/<%= tutor._id %>/review" method="POST">
+       <label for="rating">Rating:</label>
+           <select name="rating" id="rating" required>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Good</option>
+                <option value="3">3 - Average</option>
+                <option value="2">2 - Below Average</option>
+                <option value="1">1 - Poor</option>
+           </select>
+
+       <label for="comment">Comment (optional):</label>
+       <textarea name="comment" id="comment"></textarea>
+
+       <button type="submit">Submit Review</button>
+
+       <h3>Reviews</h3>
+       <% if (reviews.length === 0) { %>
+            <p>No reviews yet. Be the first to review!</p>
+       <% } else { %>
+          <% reviews.forEach(function(review) { %>
+             <div class="review-card">
+               <p>⭐ <%= review.rating %> / 5</p>
+               <% if (review.comment) { %>
+                 <p><%= review.comment %></p>
+               <% } %>
+             </div>
+         <% }); %>
+      <% } %>
+    </form>
+
     </div>
 
 </body>

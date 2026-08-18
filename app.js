@@ -5,13 +5,18 @@ const tutorRoutes = require("./routes/tutorRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 const authRoutes = require("./routes/authRoutes");
 const flash = require("connect-flash");
+const cookieParser = require("cookie-parser"); require("dotenv").config();
+const MongoStore = require("connect-mongo").default;
+const reviewRoutes = require("./routes/reviewRoutes");
 
 const app = express();
+
 
 //middlewares
 app.use(express.urlencoded({ extended: true}));  //reads form data
 app.use(express.json());                         //reads JSON data
 app.use(express.static("public"));              //serves CSS/JS files
+app.use(cookieParser());
 
 //Set view engine
 app.set("view engine", "ejs");
@@ -20,7 +25,8 @@ app.set("view engine", "ejs");
 app.use(session({
     secret: process.env.SESSION_SECRET,      //This handles login sessions(installed seperately via npm)
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false,
+    store: MongoStore.create({ mongoUrl: process.env.MONGO_URL })
 }));
 
 app.use(flash());
@@ -33,6 +39,7 @@ app.use((req, res, next) => {
 app.use("/", tutorRoutes);
 app.use("/", studentRoutes);
 app.use("/", authRoutes);
+app.use("/", reviewRoutes);
 
 //MongoDB connection
 mongoose.connect(process.env.MONGO_URL)

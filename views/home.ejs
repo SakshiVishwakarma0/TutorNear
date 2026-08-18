@@ -22,7 +22,7 @@
 
         <form action="/search" method="GET">
              <input type="text" name="city" placeholder="Enter your city..." required>
-               <select name="subject" required>
+               <select name="subject">
                  <option value="">Select Subject</option>
                  <!-- General -->
                  <option value="Math">Math</option>
@@ -43,6 +43,15 @@
                  <option value="Sanskrit">Sanskrit</option>
                </select> 
 
+               <input type="number" name="maxFee" placeholder="Max fee per hour (optional)">
+               <select name="experience">
+                  <option value="">Any Experience</option>
+                  <option value="Fresher (No Experience)">Fresher (No Experience)</option>
+                  <option value="Less than 6 months">Less than 6 months</option>
+                  <option value="6 months to 1 year">6 months to 1 year</option>
+                  <option value="More than 1 year">More than 1 year</option>
+               </select>
+               
                <button type="submit">Search Tutors</button>    
         </form>
     </div>

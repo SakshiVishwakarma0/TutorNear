@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 const Tutor = require("../models/Tutor");
 const Student = require("../models/Student");
 const isLoggedIn = require("../middleware/isLoggedIn");
@@ -38,10 +39,12 @@ router.post("/login", async(req, res) => {
             return res.redirect("/login");
         }
 
-        // Save the session
-        req.session.userId = user._id;
-        req.session.role = role;
-        req.session.name = user.name;
+        const token = jwt.sign(
+            {userId: user._id, role: role, name: user.name },
+            process.env.JWT_SECRET,
+            {expiresIn: "1d"}
+        );
+        res.cookie("token", token, { httpOnly: true});
 
         // Redirect based on role
         if(role === "tutor"){
@@ -58,7 +61,7 @@ router.post("/login", async(req, res) => {
 
 // Logout 
 router.get("/logout", (req, res) => {
-    req.session.destroy();
+    res.clearCookie("token");
     res.redirect("/");
 });
 
@@ -66,19 +69,13 @@ router.get("/logout", (req, res) => {
 router.get("/student-dashboard", isLoggedIn, async(req, res) => {
     try {
 
-    //   // check if user is logged in, if not redirect to login page
-    //   if(!req.session.userId){
-    //     return res.redirect("/login");
-    //  }
-     
-
      // Extra safety - to make sure it's STUDENT session not a tutor
-    if(req.session.role !== "student"){
+    if(req.user.role !== "student"){
         return res.redirect("/login");
     }
 
     // fetch full student record using the ID stored in session 
-    const student = await Student.findById(req.session.userId);
+    const student = await Student.findById(req.user.userId);
 
     // find tutors matching this student's city + subject
     const tutors = await Tutor.find({
@@ -99,19 +96,14 @@ router.get("/student-dashboard", isLoggedIn, async(req, res) => {
 // Tutor-dashboard
 router.get("/tutor-dashboard", isLoggedIn, async(req, res) => {
     try {
-    //   // check if user is logged in, if not redirect to login page
-    //   if(!req.session.userId){
-    //     return res.redirect("/login");
-    //  }
-     
 
      // Extra safety - to make sure it's TUTOR session not a tutor
-    if(req.session.role !== "tutor"){
+    if(req.user.role !== "tutor"){
         return res.redirect("/login");
     }
 
     // fetch full tutor record using the ID stored in session 
-    const tutor = await Tutor.findById(req.session.userId);
+    const tutor = await Tutor.findById(req.user.userId);
 
     // find Students matching this tutors's city + subject
     const students = await Student.find({
