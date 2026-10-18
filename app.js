@@ -10,7 +10,7 @@ const MongoStore = require("connect-mongo").default;
 const reviewRoutes = require("./routes/reviewRoutes");
 
 const app = express();
-
+const PORT = process.env.PORT || 8080;
 
 //middlewares
 app.use(express.urlencoded({ extended: true}));  //reads form data
@@ -57,6 +57,6 @@ app.get("/", (req, res) => {
 });
 
 //Start server
-app.listen(8080, () => {
+app.listen(PORT, () => {
     console.log("Server started on port 8080");
 });
