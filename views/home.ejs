@@ -3,58 +3,253 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TutorNear - Find Local Home Tutors</title>
+    <meta name="theme-color" content="#101d35">
+    <title>TutorNear | Find the Right Home Tutor Near You</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-    <nav>
-        <h1>TutorNear</h1>
-        <div>
-            <a href="/register-tutor">Become a Tutor</a>&nbsp;&nbsp;
-            <a href="/register-student">Find a Tutor</a>&nbsp;&nbsp;
-            <a href="/login">Login</a>
-        </div>
-    </nav>
+<body class="home-page">
 
-    <div class="hero">
-        <h2>Find Affordable Local Home Tutors Near You</h2>
-        <p>Connecting students with local tutors in small towns and cities across India</p>
+    <%- include('partials/navbar', { pageType: 'home' }) %>
 
-        <form action="/search" method="GET">
-             <input type="text" name="city" placeholder="Enter your city..." required>
-               <select name="subject">
-                 <option value="">Select Subject</option>
-                 <!-- General -->
-                 <option value="Math">Math</option>
-                 <option value="English">English</option>
-                 <option value="Hindi">Hindi</option>
-                 <option value="Social Science">Social Science</option>
-                 <!-- Science split -->
-                 <option value="Science (General)">Science (General)</option>
-                 <option value="Physics">Physics</option>
-                 <option value="Chemistry">Chemistry</option>
-                 <option value="Biology">Biology</option>
-                 <!-- Commerce -->
-                 <option value="Accounts">Accounts</option>
-                 <option value="Economics">Economics</option>
-                 <option value="Business Studies">Business Studies</option>
-                 <!-- Others -->
-                 <option value="Computer Science">Computer Science</option>
-                 <option value="Sanskrit">Sanskrit</option>
-               </select> 
+    <main class="home-main">
 
-               <input type="number" name="maxFee" placeholder="Max fee per hour (optional)">
-               <select name="experience">
-                  <option value="">Any Experience</option>
-                  <option value="Fresher (No Experience)">Fresher (No Experience)</option>
-                  <option value="Less than 6 months">Less than 6 months</option>
-                  <option value="6 months to 1 year">6 months to 1 year</option>
-                  <option value="More than 1 year">More than 1 year</option>
-               </select>
-               
-               <button type="submit">Search Tutors</button>    
-        </form>
-    </div>
+        <!-- HERO SECTION -->
+        <section class="home-hero">
+
+            <div class="home-hero-glow home-glow-one"></div>
+            <div class="home-hero-glow home-glow-two"></div>
+
+            <div class="home-hero-inner">
+
+                <div class="home-hero-content">
+
+                    <div class="home-eyebrow">
+                        <span class="home-eyebrow-dot"></span>
+                        LEARNING STARTS CLOSER THAN YOU THINK
+                    </div>
+
+                    <h1>
+                        The right tutor.
+                        <span>The right guidance.</span>
+                        Right near you.
+                    </h1>
+
+                    <p class="home-hero-description">
+                        Discover trusted local home tutors who make learning
+                        simpler, personal and more accessible.
+                    </p>
+
+                    <div class="home-hero-points">
+                        <span>✓ Local learning</span>
+                        <span>✓ Multiple subjects</span>
+                        <span>✓ Flexible budgets</span>
+                    </div>
+
+                </div>
+
+                <!-- DECORATIVE VISUAL -->
+                <div class="home-visual">
+
+                    <div class="home-visual-orbit orbit-one"></div>
+                    <div class="home-visual-orbit orbit-two"></div>
+
+                    <div class="home-visual-circle">
+                        <div class="home-book-icon">✦</div>
+                        <span>LEARN</span>
+                        <strong>Grow.</strong>
+                    </div>
+
+                    <div class="home-floating-card home-card-top">
+                        <span class="home-mini-icon">✎</span>
+                        <div>
+                            <strong>Personal guidance</strong>
+                            <small>Learning at your pace</small>
+                        </div>
+                    </div>
+
+                    <div class="home-floating-card home-card-bottom">
+                        <span class="home-mini-icon home-mini-orange">✓</span>
+                        <div>
+                            <strong>Your learning journey</strong>
+                            <small>Starts right here</small>
+                        </div>
+                    </div>
+
+                    <div class="home-spark spark-one">✦</div>
+                    <div class="home-spark spark-two">✧</div>
+                    <div class="home-spark spark-three">✦</div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SEARCH SECTION -->
+        <section class="home-search-section">
+
+            <div class="home-search-card">
+
+                <div class="home-search-heading">
+                    <div>
+                        <span class="home-section-tag">FIND YOUR MATCH</span>
+                        <h2>Find a tutor who fits your needs.</h2>
+                        <p>Tell us what you're looking for. We'll help you get started.</p>
+                    </div>
+                    <span class="home-search-decoration">⌕</span>
+                </div>
+
+                <form action="/search" method="GET" class="home-search-form">
+
+                    <div class="home-field">
+                        <label for="home-city">Your city</label>
+                        <input
+                            type="text"
+                            id="home-city"
+                            name="city"
+                            placeholder="Enter your city"
+                            required
+                        >
+                    </div>
+
+                    <div class="home-field">
+                        <label for="home-subject">Subject</label>
+                        <select id="home-subject" name="subject">
+                            <option value="">All Subjects</option>
+                            <option value="Math">Math</option>
+                            <option value="English">English</option>
+                            <option value="Hindi">Hindi</option>
+                            <option value="Social Science">Social Science</option>
+                            <option value="Science (General)">Science (General)</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Biology">Biology</option>
+                            <option value="Accounts">Accounts</option>
+                            <option value="Economics">Economics</option>
+                            <option value="Business Studies">Business Studies</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Sanskrit">Sanskrit</option>
+                        </select>
+                    </div>
+
+                    <div class="home-field">
+                        <label for="home-fee">Maximum fee / hour</label>
+                        <input
+                            type="number"
+                            id="home-fee"
+                            name="maxFee"
+                            placeholder="e.g. 300"
+                            min="0"
+                        >
+                    </div>
+
+                    <div class="home-field">
+                        <label for="home-experience">Experience</label>
+                        <select id="home-experience" name="experience">
+                            <option value="">Any Experience</option>
+                            <option value="Fresher (No Experience)">Fresher (No Experience)</option>
+                            <option value="Less than 6 months">Less than 6 months</option>
+                            <option value="6 months to 1 year">6 months to 1 year</option>
+                            <option value="More than 1 year">More than 1 year</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="home-search-button">
+                        Find Tutors <span>→</span>
+                    </button>
+
+                </form>
+
+                <p class="home-search-note">
+                    <span>✦</span> Start with your city. Refine your search whenever you like.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- WHY TUTORNEAR -->
+        <section class="home-benefits">
+
+            <div class="home-section-heading">
+                <span class="home-section-tag">WHY TUTORNEAR?</span>
+                <h2>Learning should feel <span>closer.</span></h2>
+                <p>Finding the right guidance shouldn't be complicated.</p>
+            </div>
+
+            <div class="home-benefit-grid">
+
+                <article class="home-benefit-card">
+                    <div class="home-benefit-icon icon-blue">⌖</div>
+                    <h3>Learn locally</h3>
+                    <p>Explore tutors in your own city and discover learning opportunities closer to home.</p>
+                </article>
+
+                <article class="home-benefit-card">
+                    <div class="home-benefit-icon icon-orange">₹</div>
+                    <h3>Find your budget</h3>
+                    <p>Use fee filters to explore tutors who fit your preferred hourly budget.</p>
+                </article>
+
+                <article class="home-benefit-card">
+                    <div class="home-benefit-icon icon-purple">✧</div>
+                    <h3>Choose your subject</h3>
+                    <p>Search across different subjects and find guidance that matches your learning needs.</p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="home-how-section">
+
+            <div class="home-section-heading">
+                <span class="home-section-tag">GETTING STARTED</span>
+                <h2>Three steps. <span>One better start.</span></h2>
+            </div>
+
+            <div class="home-steps">
+
+                <div class="home-step">
+                    <span class="home-step-number">01</span>
+                    <div>
+                        <h3>Search your city</h3>
+                        <p>Enter your location and the subject you want to learn.</p>
+                    </div>
+                </div>
+
+                <div class="home-step">
+                    <span class="home-step-number">02</span>
+                    <div>
+                        <h3>Explore tutors</h3>
+                        <p>Compare available tutor profiles and their details.</p>
+                    </div>
+                </div>
+
+                <div class="home-step">
+                    <span class="home-step-number">03</span>
+                    <div>
+                        <h3>Find your guidance</h3>
+                        <p>Choose a tutor who matches your learning requirements.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BOTTOM CTA -->
+        <section class="home-bottom-cta">
+            <div>
+                <span class="home-section-tag">YOUR NEXT STEP STARTS HERE</span>
+                <h2>Ready to make learning more personal?</h2>
+                <p>Find the guidance you've been looking for with TutorNear.</p>
+            </div>
+            <a href="#home-city" class="home-cta-button">Find a tutor <span>→</span></a>
+        </section>
+
+    </main>
 
 </body>
 </html>

@@ -1,0 +1,40 @@
+<nav>
+    <h1 class="brand-logo">
+      <a href="/" aria-label="TutorNear Home">
+        Tutor<span>Near</span>
+      </a>
+    </h1>
+
+    <div>
+        <% if (pageType === 'home') { %>
+
+            <a href="/register-tutor">Become a Tutor</a>
+            <a href="/register-student">Find a Tutor</a>
+            <a href="/login">Login</a>
+
+        <% } else if (pageType === 'register') { %>
+
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+
+        <% } else if (pageType === 'login') { %>
+
+            <a href="/">Home</a>
+            <a href="/register-tutor">Register as Tutor</a>
+            <a href="/register-student">Register as Student</a>
+
+        <% } else if (pageType === 'dashboard') { %>
+
+            <a href="/">Home</a>
+            <a href="/logout">Logout</a>
+
+        <% } else { %>
+
+            <a href="/">Home</a>
+            <a href="/register-tutor">Become a Tutor</a>
+            <a href="/register-student">Find a Tutor</a>
+            <a href="/login">Login</a>
+
+        <% } %>
+    </div>
+</nav>

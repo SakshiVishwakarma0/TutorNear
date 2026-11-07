@@ -7,14 +7,7 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <nav>
-        <h1>TutorNear</h1>
-        <div>
-            <a href="/">Home</a>
-            <a href="/register-tutor">Register as Tutor</a>&nbsp;&nbsp;
-            <a href="/register-student">Register as Student</a>&nbsp;&nbsp;
-        </div>
-    </nav>
+    <%- include('partials/navbar', { pageType: 'login'}) %>
 
     <div class="form-container">
         <h2>Welcome Back</h2>
