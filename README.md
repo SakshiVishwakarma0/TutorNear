@@ -1,69 +1,153 @@
-TutorNear 
+TutorNear
 
-A hyperlocal home tutor finding platform built for small towns and tier-2/3 cities in India.
+A hyperlocal home tutor discovery platform designed for students and tutors in small towns and tier-2/3 cities in India.
 
-ABOUT :-
+About
 
-Existing platforms like UrbanPro focus on highly qualified tutors in big cities and charge heavy fees from tutors just to connect with students. TutorNear fills 
-that gap — it welcomes fresher tutors (even 10th/12th pass students looking for part-time income) and focuses on affordable, local, offline connections between 
-students and tutors in the same area.
-The platform is not an online teaching tool — it simply connects students and tutors in the same locality. Actual teaching happens offline, at the student's 
-home or nearby. The platform's job ends once a student finds a tutor's phone number and reaches out directly.
+TutorNear aims to make finding local home tutors easier and more accessible.
+Many students and parents struggle to find tutors in their own locality, while freshers and less-experienced tutors may find it difficult to connect with students through existing platforms.
+TutorNear addresses this gap by connecting students with tutors based on their location, subject requirements and other relevant criteria.
+The platform focuses on local, offline tutoring connections. It helps students discover tutors and contact them directly; teaching takes place offline at a mutually agreed location.
 
-FEATURES :-
-1. Student & Tutor Registration — separate signup flows with role-specific fields (subject, fee, qualification for tutors; class/grade, subject needed for students)
-2. Secure Authentication — password hashing with bcrypt, session-based login/logout
-3. Role-Based Dashboards — students see tutors matching their city + subject; tutors see students looking for their subject in their city
-4. Public Tutor Search — search tutors by city and subject, no login required
-5. Tutor Profile Pages — full tutor details including phone number, qualification, experience, and fee
-6. Flash Messages — inline, styled error feedback (wrong password, duplicate email, etc.)
-7. Protected Routes — dashboard access gated behind login-check middleware
+Features
 
-TECH STACK :-
-- Backend: Node.js, Express.js
-- Templating: EJS (server-side rendering)
-- Database: MongoDB with Mongoose ODM
-- Auth: bcrypt (password hashing), express-session, connect-flash
-- Frontend: HTML, CSS, vanilla JavaScript
+1. Student and Tutor Registration
 
-PRIJECT STRUCTURE :-
+- Separate registration flows for students and tutors.
+- Role-specific information collected during registration.
+- Passwords securely hashed using bcrypt.
 
-tutor-platform/
-├── models/          # Mongoose schemas (Tutor, Student)
-├── routes/          # Express route handlers
-├── middleware/      # Route protection (isLoggedIn)
-├── views/           # EJS templates
-├── public/          # Static CSS and JS
-└── app.js           # App entry point
+2. Authentication and Protected Routes
 
-STATUS :-
+- JWT-based authentication.
+- JWT stored in an HTTP-only cookie.
+- Login and logout functionality.
+- Middleware-based authentication checks.
+- Role-based access checks for student and tutor dashboards.
 
-Phase 1 : Complete
-Core platform loop is fully functional: register → login → dashboard matching → search → tutor profile with phone reveal.
+3. Role-Based Dashboards
 
-Planned (Phase 2):
-- JWT authentication upgrade
-- Tutor ratings and reviews
-- Advanced search filters
+- Students can view tutors matching their city and subject.
+- Tutors can view students looking for their subject in their city.
 
-Planned (Phase 3):
-- AI-assisted tutor matching (Anthropic API)
-- Deployment (Render + MongoDB Atlas)
-- Mobile-responsive UI
-  
-SETUP(Local Development) :-
-Bash -
+4. Tutor Search and Filters
+
+- Public tutor search without requiring login.
+- Search by city and subject.
+- Filter tutors by maximum hourly fee and teaching experience.
+
+5. Tutor Profile Pages
+
+- Individual profile pages for tutors.
+- Display tutor information such as qualification, teaching experience, subjects, fee and contact details.
+- Review and rating display.
+
+6. Tutor Ratings and Reviews
+
+- Students can submit ratings and comments on tutor profiles.
+- Reviews are stored in MongoDB.
+- Average tutor ratings are calculated and displayed.
+- Existing review checks help prevent duplicate submissions.
+
+7. Flash Messages
+
+- User feedback for errors such as incorrect login credentials and registration failures.
+
+Tech Stack
+
+Category| Technologies
+Backend| Node.js, Express.js
+Frontend| HTML, CSS, JavaScript
+Templating| EJS
+Database| MongoDB
+ODM| Mongoose
+Authentication| JWT, HTTP-only cookies
+Password Security| bcrypt
+Middleware / Feedback| Express middleware, express-session, connect-flash
+
+Project Structure
+
+TutorNear/
+├── middleware/
+│   └── isLoggedIn.js
+├── models/
+│   ├── Student.js
+│   ├── Tutor.js
+│   └── Review.js
+├── routes/
+│   ├── authRoutes.js
+│   ├── studentRoutes.js
+│   ├── tutorRoutes.js
+│   └── reviewRoutes.js
+├── public/
+│   ├── css/
+│   └── js/
+├── views/
+│   ├── partials/
+│   └── ... EJS templates
+├── app.js
+├── package.json
+└── README.md
+
+Local Development Setup
+
+Prerequisites
+
+- Node.js and npm
+- MongoDB (local installation or MongoDB Atlas)
+- Git
+
+1. Clone the repository
+
 git clone https://github.com/SakshiVishwakarma0/TutorNear.git
 cd TutorNear
+
+2. Install dependencies
+
 npm install
 
-Create a .env file in the root with:
-Code -
-SESSION_SECRET=your_secret_here
+3. Configure environment variables
+
+Create a ".env" file in the project root:
 MONGO_URL=mongodb://127.0.0.1:27017/tutor-platform
+JWT_SECRET=your_jwt_secret
+SESSION_SECRET=your_session_secret
+Use your own secret values. Never commit your ".env" file or expose your credentials publicly.
 
-Run the server:
-Bash - 
+4. Start the application
+
 nodemon app.js
+Open the application in your browser using the configured local port.
+Make sure MongoDB is running and the environment variables are configured before starting the server.
+Current Project Status
+Core platform development: Implemented
 
-Built as a portfolio project to learn full-stack development with the Node/Express/EJS/MongoDB stack.
+The main application flows have been developed, including:
+
+- Student and tutor registration.
+- Login, logout and JWT-based authentication.
+- Role-based dashboards.
+- Tutor search and filtering.
+- Individual tutor profiles.
+- Tutor ratings and reviews.
+
+Remaining Work
+
+- Complete backend security, validation and integration review.
+- Test all major application flows and edge cases.
+- Complete UI refinements and responsive testing.
+- Deploy the application using Render and MongoDB Atlas.
+- Implement AI-assisted tutor matching using actual tutor records, with conventional search as a fallback.
+- Improve project documentation and testing.
+
+Future Enhancement: AI-Assisted Tutor Matching
+
+A planned enhancement is to introduce AI-assisted tutor matching.
+The idea is to combine conventional database filtering with AI-assisted interpretation of student requirements and ranking of relevant tutor profiles.
+The matching system will use actual tutor records from the database, while retaining normal search as a fallback.
+
+Project Purpose
+
+TutorNear is a B.Tech Computer Science portfolio project developed to gain practical experience in full-stack web development, RESTful routing, authentication, database design, server-side rendering and application deployment.
+
+Built with Node.js, Express.js, EJS and MongoDB.
